@@ -1,25 +1,33 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tugas Pertemuan 10 - Perpustakaan Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Dokumentasi tugas pertemuan 10 untuk aplikasi perpustakaan berbasis Laravel.
 
+## Ringkasan Materi
 
-## Screenshots
+- Migration tabel kategori dan normalisasi data kategori buku.
+- Model Kategori beserta seeder data kategori.
+- Accessor dan scope pada Model Buku dan Anggota.
+- Route pengujian `/test-accessor-scope`.
 
-Berikut screenshot yang tersedia di folder `docs/screenshots/`.
+## Cara Menjalankan
 
-- `/anggota` -> ![anggota](docs/screenshots/anggota.png)
-- `/anggota/1` -> ![anggota-detail](docs/screenshots/anggota-detail.png)
-- `/kategori` -> ![kategori](docs/screenshots/kategori.png)
-- `/kategori/1` -> ![kategori-detail](docs/screenshots/kategori-detail.png)
-- `/kategori/search/programming` -> ![kategori-search](docs/screenshots/kategori-search.png)
+1. `composer install`
+2. `cp .env.example .env`
+3. Atur koneksi database di `.env`.
+4. `php artisan key:generate`
+5. `php artisan migrate --seed`
+6. `php artisan serve`
 
+## Dokumentasi
 
+### Terminal Hasil
 
-## License
+![Terminal Hasil](docs/screenshots/terminalhasil.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Browser Hasil
+
+![Browser Hasil](docs/screenshots/browserhasil.png)
+
+## Repository
+
+https://github.com/FadilahZahraDwiKinanti/tugas-pertemuan-10
