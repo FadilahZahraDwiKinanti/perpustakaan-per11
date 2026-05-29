@@ -1,51 +1,66 @@
 <?php
- 
+
+use App\Http\Controllers\BukuController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Buku;
 use App\Models\Anggota;
+use App\Http\Controllers\DashboardController;
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+
  
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
 Route::get('/', function () {
-    return view('welcome');
-});
- 
+    return view('home');
+})->name('home');
 // ========== TESTING BUKU ==========
+
+Route::get('/buku/search', [BukuController::class, 'search'])->name('buku.search');
+
+Route::resource('buku', BukuController::class);
+
+Route::get('/buku/kategori/{kategori}', [BukuController::class, 'filterKategori'])->name('buku.kategori');
  
-// List all buku
-Route::get('/buku', function () {
-    $bukus = Buku::all();
+// // List all buku
+// Route::get('/buku', function () {
+//     $bukus = Buku::all();
     
-    $html = '<h1>Daftar Buku</h1>';
-    $html .= '<a href="/buku/create">Tambah Buku</a><br /><br />';
-    $html .= '<table border="1" cellpadding="10">';
-    $html .= '<tr>
-                <th>ID</th>
-                <th>Kode</th>
-                <th>Judul</th>
-                <th>Kategori</th>
-                <th>Harga</th>
-                <th>Stok</th>
-                <th>Aksi</th>
-              </tr>';
+//     $html = '<h1>Daftar Buku</h1>';
+//     $html .= '<a href="/buku/create">Tambah Buku</a><br /><br />';
+//     $html .= '<table border="1" cellpadding="10">';
+//     $html .= '<tr>
+//                 <th>ID</th>
+//                 <th>Kode</th>
+//                 <th>Judul</th>
+//                 <th>Kategori</th>
+//                 <th>Harga</th>
+//                 <th>Stok</th>
+//                 <th>Aksi</th>
+//               </tr>';
     
-    foreach ($bukus as $buku) {
-        $html .= '<tr>';
-        $html .= '<td>' . $buku->id . '</td>';
-        $html .= '<td>' . $buku->kode_buku . '</td>';
-        $html .= '<td>' . $buku->judul . '</td>';
-        $html .= '<td>' . $buku->kategori . '</td>';
-        $html .= '<td>' . $buku->harga_format . '</td>';
-        $html .= '<td>' . $buku->stok . '</td>';
-        $html .= '<td>
-                    <a href="/buku/' . $buku->id . '">Detail</a> | 
-                    <a href="/buku/' . $buku->id . '/edit">Edit</a>
-                  </td>';
-        $html .= '</tr>';
-    }
+//     foreach ($bukus as $buku) {
+//         $html .= '<tr>';
+//         $html .= '<td>' . $buku->id . '</td>';
+//         $html .= '<td>' . $buku->kode_buku . '</td>';
+//         $html .= '<td>' . $buku->judul . '</td>';
+//         $html .= '<td>' . $buku->kategori . '</td>';
+//         $html .= '<td>' . $buku->harga_format . '</td>';
+//         $html .= '<td>' . $buku->stok . '</td>';
+//         $html .= '<td>
+//                     <a href="/buku/' . $buku->id . '">Detail</a> | 
+//                     <a href="/buku/' . $buku->id . '/edit">Edit</a>
+//                   </td>';
+//         $html .= '</tr>';
+//     }
     
-    $html .= '</table>';
+//     $html .= '</table>';
     
-    return $html;
-});
+//     return $html;
+// })->name('buku.index');
  
 // Show single buku
 Route::get('/buku/{id}', function ($id) {
@@ -106,7 +121,7 @@ Route::get('/anggota', function () {
     $html .= '</table>';
     
     return $html;
-});
+})->name('anggota.index');
  
 // Show single anggota
 Route::get('/anggota/{id}', function ($id) {
@@ -171,47 +186,67 @@ Route::get('/test-query', function () {
 Route::get('/test-accessor-scope', function () {
     $html = '<h1>Testing Accessor & Scope</h1>';
 
-    $html .= '<h3>Buku dengan Status Stok Badge</h3>';
+    $html .= '<h2>Buku: status_stok_badge</h2>';
+    $bukus = Buku::all();
     $html .= '<ul>';
-    foreach (Buku::all() as $buku) {
-        $html .= '<li>' . $buku->judul . ' (Stok: ' . $buku->stok . ') ' . $buku->status_stok_badge . '</li>';
+    foreach ($bukus as $buku) {
+        $html .= '<li>' . $buku->judul . ' - ' . $buku->status_stok_badge . '</li>';
     }
     $html .= '</ul>';
 
-    $html .= '<h3>Buku Terbaru (>= 2024)</h3>';
+    $html .= '<h2>Buku: tahun_label</h2>';
     $html .= '<ul>';
-    foreach (Buku::terbaru()->get() as $buku) {
-        $html .= '<li>' . $buku->judul . ' (' . $buku->tahun_terbit . ') - ' . $buku->tahun_label . '</li>';
+    foreach ($bukus as $buku) {
+        $html .= '<li>' . $buku->judul . ' - ' . $buku->tahun_label . '</li>';
     }
     $html .= '</ul>';
 
-    $html .= '<h3>Buku Stok Menipis (&lt; 5)</h3>';
+    $html .= '<h2>Buku Terbaru (>= 2024)</h2>';
+    $terbaru = Buku::terbaru()->get();
     $html .= '<ul>';
-    foreach (Buku::stokMenipis()->get() as $buku) {
+    foreach ($terbaru as $buku) {
+        $html .= '<li>' . $buku->judul . ' (' . $buku->tahun_terbit . ')</li>';
+    }
+    $html .= '</ul>';
+
+    $html .= '<h2>Buku Stok Menipis (< 5)</h2>';
+    $menipis = Buku::stokMenipis()->get();
+    $html .= '<ul>';
+    foreach ($menipis as $buku) {
         $html .= '<li>' . $buku->judul . ' (Stok: ' . $buku->stok . ')</li>';
     }
     $html .= '</ul>';
 
-    $html .= '<h3>Anggota dengan Status Badge</h3>';
+    $html .= '<h2>Buku Harga Range (100000 - 180000)</h2>';
+    $hargaRange = Buku::hargaRange(100000, 180000)->get();
     $html .= '<ul>';
-    foreach (Anggota::all() as $anggota) {
+    foreach ($hargaRange as $buku) {
+        $html .= '<li>' . $buku->judul . ' - ' . $buku->harga_format . '</li>';
+    }
+    $html .= '</ul>';
+
+    $html .= '<h2>Anggota: status_badge</h2>';
+    $anggotas = Anggota::all();
+    $html .= '<ul>';
+    foreach ($anggotas as $anggota) {
         $html .= '<li>' . $anggota->nama . ' - ' . $anggota->status_badge . '</li>';
     }
     $html .= '</ul>';
 
-    $html .= '<h3>Anggota dengan Kategori Usia</h3>';
+    $html .= '<h2>Anggota: kategori_usia</h2>';
     $html .= '<ul>';
-    foreach (Anggota::all() as $anggota) {
-        $html .= '<li>' . $anggota->nama . ' (' . $anggota->umur . ' tahun) - ' . $anggota->kategori_usia . '</li>';
+    foreach ($anggotas as $anggota) {
+        $html .= '<li>' . $anggota->nama . ' - ' . $anggota->kategori_usia . '</li>';
     }
     $html .= '</ul>';
 
-    $html .= '<h3>Anggota Terdaftar Bulan Ini</h3>';
+    $html .= '<h2>Anggota Terdaftar Bulan Ini</h2>';
+    $bulanIni = Anggota::terdaftarBulanIni()->get();
     $html .= '<ul>';
-    foreach (Anggota::terdaftarBulanIni()->get() as $anggota) {
+    foreach ($bulanIni as $anggota) {
         $html .= '<li>' . $anggota->nama . ' (' . $anggota->tanggal_daftar->format('d-m-Y') . ')</li>';
     }
     $html .= '</ul>';
 
     return $html;
-});
+}); 
